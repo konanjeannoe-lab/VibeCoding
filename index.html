@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Noe Konan — Développeur & Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-1:#0b1020;
+    --bg-2:#131a35;
+    --fg:#f5f6fa;
+    --muted:#a3a8c3;
+    --accent:#7c5cff;
+    --accent-2:#22d3ee;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--fg);
+    background:radial-gradient(1200px 800px at 20% 10%, #1e2a5a 0%, transparent 60%),
+               radial-gradient(900px 700px at 85% 90%, #3a1d6e 0%, transparent 55%),
+               linear-gradient(135deg,var(--bg-1),var(--bg-2));
+    overflow:hidden;
+  }
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:2rem;
+    text-align:center;
+  }
+  .blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:.55;
+    pointer-events:none;
+    animation:float 12s ease-in-out infinite;
+  }
+  .blob.b1{width:380px;height:380px;background:var(--accent);top:-80px;left:-80px}
+  .blob.b2{width:320px;height:320px;background:var(--accent-2);bottom:-60px;right:-60px;animation-delay:-6s}
+  @keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(30px)}
+  }
+  .grid-overlay{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(ellipse at center, black 40%, transparent 75%);
+    pointer-events:none;
+  }
+  .content{position:relative;z-index:1;max-width:900px}
+  .tag{
+    display:inline-block;
+    font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--muted);
+    padding:.4rem 1rem;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:999px;
+    margin-bottom:1.5rem;
+    backdrop-filter:blur(8px);
+  }
+  h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(3rem,10vw,7.5rem);
+    line-height:1;
+    letter-spacing:-.03em;
+    background:linear-gradient(135deg,#fff 30%,var(--accent-2) 70%,var(--accent));
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .subtitle{
+    margin:1.25rem auto 2.5rem;
+    max-width:560px;
+    font-size:clamp(1rem,2.2vw,1.25rem);
+    color:var(--muted);
+    line-height:1.6;
+  }
+  .cta{
+    position:relative;
+    display:inline-flex;align-items:center;gap:.6rem;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:500;font-size:1rem;
+    color:#0b1020;
+    background:linear-gradient(135deg,var(--accent-2),var(--accent));
+    padding:1rem 2rem;
+    border:none;border-radius:999px;
+    cursor:pointer;text-decoration:none;
+    box-shadow:0 10px 40px -10px rgba(124,92,255,.6);
+    transition:transform .3s ease, box-shadow .3s ease, gap .3s ease;
+  }
+  .cta:hover{
+    transform:translateY(-3px);
+    gap:1rem;
+    box-shadow:0 20px 50px -10px rgba(124,92,255,.8);
+  }
+  .cta .arrow{transition:transform .3s ease}
+  .cta:hover .arrow{transform:translateX(4px)}
+  @media (max-width:600px){
+    .blob.b1{width:240px;height:240px}
+    .blob.b2{width:220px;height:220px}
+  }
+</style>
+</head>
+<body>
+  <main class="hero">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="grid-overlay"></div>
+    <div class="content">
+      <span class="tag">Portfolio · 2026</span>
+      <h1>Noe Konan</h1>
+      <p class="subtitle">Systeme Administrateur Réseau &amp; Cloud Engineer — je conçois et gère des infrastructures cloud sécurisées et évolutives.</p>
+      <a href="#projets" class="cta">
+        Voir mes projets
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
